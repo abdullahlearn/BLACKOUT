@@ -1,15 +1,23 @@
 import sys
 import pygame
+BLACK = (0, 0, 0)
+WHITE = (255, 255, 255)
+GREEN = (0, 200, 0)
+RED = (200, 0, 0)
+
 pygame.init()
 WIDTH, HEIGHT= 960, 540
 FPS = 10
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("BLACKOUT - DAY 2")
+pygame.display.set_caption("BLACKOUT - DAY 3")
 clock = pygame.time.Clock()
 
 running = True
 frame_count = 0
+player_x = 400
+player_y = 300
+player_size = 32
 while running:
     # 1. EVENTS
     for event in pygame.event.get():
@@ -25,6 +33,7 @@ while running:
     pygame.display.set_caption(f"BLACKOUT | FPS: {fps} | Frame: {frame_count}")
     # 3. DRAW
     screen.fill((15, 15, 25))
+    pygame.draw.rect(screen, WHITE, (player_x, player_y, player_size, player_size))
     pygame.display.flip()
 
     clock.tick()
