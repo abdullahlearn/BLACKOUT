@@ -10,4 +10,26 @@
 - **Learned:** what a venv is, that `set_mode()` returns a surface, and wheel vs source installs.
 - **Problem:** PowerShell opened the activation script instead of running it. Fixed with `.\venv\Scripts\Activate.ps1`.
 
-**Next:** Day 2, the game loop and frame-rate clock.
+## Day 2 - Thu 10 Dec 2026
+- Built the game loop with three steps: events, update, draw.
+- Added a Clock capped at 60 FPS using clock.tick(FPS).
+- Window now closes cleanly with the X button and the ESC key.
+- Added a live FPS and frame counter to the title bar (f-string + set_caption).
+- Experiments: FPS 10 made the counter very slow; FPS 144 reached about (your number);
+  clock.tick() with no cap jumped to about (your number) FPS;
+  removing event.get() made the window freeze and stop responding to X.
+- Learned: without a loop the program ends instantly and the window disappears;
+  without clock.tick() the game speed depends on the computer.
+
+## Day 3: Fri 11 Dec 2026
+
+- Learned screen coordinates: (0, 0) is the top-left and y increases downward
+- Defined RGB colors as named variables ([list the ones you made])
+- Drew shapes with pygame.draw.rect, circle, and line
+- Noticed rect uses the top-left corner while circle uses the center
+- Experimented with positions, sizes, and drawing order ([what you saw])
+- Created player_x, player_y, and player_size and drew the player square
+- Centered the square on screen ([your formula or result])
+- Bug or confusion: [what it was and how you fixed it, or leave this line out]
+- Next: Day 4, move the player with WASD/arrow keys
+
