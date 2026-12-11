@@ -3,7 +3,7 @@ import pygame
 pygame.init()
 WIDTH, HEIGHT= 960, 540
 FPS = 10
-
+print("Hijab Fatima is the best")
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("BLACKOUT - DAY 2")
 clock = pygame.time.Clock()
