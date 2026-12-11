@@ -21,5 +21,15 @@
 - Learned: without a loop the program ends instantly and the window disappears;
   without clock.tick() the game speed depends on the computer.
 
+## Day 3: Fri 11 Dec 2026
 
-- Next: Day 3, screen coordinates, colors, drawing shapes, player square.
+- Learned screen coordinates: (0, 0) is the top-left and y increases downward
+- Defined RGB colors as named variables ([list the ones you made])
+- Drew shapes with pygame.draw.rect, circle, and line
+- Noticed rect uses the top-left corner while circle uses the center
+- Experimented with positions, sizes, and drawing order ([what you saw])
+- Created player_x, player_y, and player_size and drew the player square
+- Centered the square on screen ([your formula or result])
+- Bug or confusion: [what it was and how you fixed it, or leave this line out]
+- Next: Day 4, move the player with WASD/arrow keys
+
