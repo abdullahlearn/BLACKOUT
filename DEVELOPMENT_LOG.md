@@ -31,5 +31,15 @@
 - Created player_x, player_y, and player_size and drew the player square
 - Centered the square on screen ([your formula or result])
 - Bug or confusion: [what it was and how you fixed it, or leave this line out]
-- Next: Day 4, move the player with WASD/arrow keys
+
+## Day 4, Sat 12 Dec 2026
+
+- Added `player_speed` variable to control movement in one place
+- Used `pygame.key.get_pressed()` to read held keys each frame
+- Added WASD and arrow key movement in all four directions
+- Added screen boundary clamping using `player_size`
+- Fixed `clock.tick(FPS)` and set FPS to 60
+- Learned indentation decides what sits inside the loop
+- Known issue: diagonal movement is faster, fix on Day 5 with `Vector2`
+- - Next: Day 5 (Mon 14 Dec), vectors and delta time
 
