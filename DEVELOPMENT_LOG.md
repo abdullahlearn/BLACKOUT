@@ -43,3 +43,10 @@
 - Known issue: diagonal movement is faster, fix on Day 5 with `Vector2`
 - - Next: Day 5 (Mon 14 Dec), vectors and delta time
 
+## Day 5, Mon 14 Dec 2026
+
+- Learned what a vector is: a pair of numbers (x, y) giving a direction and a length
+- Used pygame.math.Vector2 in a test file: length() and normalize()
+- Found the cause of the diagonal bug: Vector2(1, 1) has length about 1.414, so diagonal moves are about 41% faster
+- Learned normalize() crashes on Vector2(0, 0), so only normalize when the length is above 0
+- Learned the idea of delta time (dt): speed in pixels per second instead of per frame
