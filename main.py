@@ -9,7 +9,7 @@ pygame.init()
 WIDTH, HEIGHT= 960, 540
 FPS = 60
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("BLACKOUT - DAY 5")
+pygame.display.set_caption("BLACKOUT - DAY 6")
 clock = pygame.time.Clock()
 
 running = True
@@ -18,45 +18,46 @@ player_x = 400
 player_y = 300
 player_size = 32
 player_speed = 5   # pixels moved per frame
-while running:
-    # 1. EVENTS
+player_pos = pygame.Vector2(400, 300)   # use your old starting x, y
+player_speed = 250                      # pixels per second, tune it
+def handle_events():
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            running = False
-        elif event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_ESCAPE:
-                running = False
+            return False
+    return True
 
-       # 2. UPDATE
+
+def update(dt, player_pos):
+    direction = pygame.Vector2(0, 0)
     keys = pygame.key.get_pressed()
-
     if keys[pygame.K_a] or keys[pygame.K_LEFT]:
-        player_x -= player_speed
+        direction.x -= 1
     if keys[pygame.K_d] or keys[pygame.K_RIGHT]:
-        player_x += player_speed
+        direction.x += 1
     if keys[pygame.K_w] or keys[pygame.K_UP]:
-        player_y -= player_speed
+        direction.y -= 1
     if keys[pygame.K_s] or keys[pygame.K_DOWN]:
-        player_y += player_speed
+        direction.y += 1
 
-    if player_x < 0:
-        player_x = 0
-    if player_x > WIDTH - player_size:
-        player_x = WIDTH - player_size
-    if player_y < 0:
-        player_y = 0
-    if player_y > HEIGHT - player_size:
-        player_y = HEIGHT - player_size
+    if direction.length() > 0:
+        direction = direction.normalize()
 
-    frame_count += 1
-    fps = int(clock.get_fps())
-    pygame.display.set_caption(f"BLACKOUT | FPS: {fps} | Frame: {frame_count}")
-    # 3. DRAW
-    screen.fill((15, 15, 25))
-    pygame.draw.rect(screen, WHITE, (player_x, player_y, player_size, player_size))
+    player_pos.x += direction.x * player_speed * dt
+    player_pos.y += direction.y * player_speed * dt
+
+    player_pos.x = max(0, min(player_pos.x, screen.get_width() - player_size))
+    player_pos.y = max(0, min(player_pos.y, screen.get_height() - player_size))
+
+
+def draw(player_pos):
+    screen.fill((20, 20, 30))
+    pygame.draw.rect(screen, (0, 200, 120), (player_pos.x, player_pos.y, player_size, player_size))
     pygame.display.flip()
-
-    clock.tick(FPS)
+while running:
+    dt = clock.tick(60) / 1000
+    running = handle_events()
+    update(dt, player_pos)
+    draw(player_pos)
 
 pygame.quit()
 sys.exit()
