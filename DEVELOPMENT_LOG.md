@@ -61,3 +61,11 @@
 - Split the game loop into `handle_events()`, `update(dt, player_pos)` and `draw(player_pos)`
 - `handle_events()` returns `True`/`False` to tell the loop whether to keep running
 - Game behaves the same as before the refactor
+
+## Day 7 - Wed 16 Dec
+- Learned classes, objects, `__init__`, `self`, attributes and methods (practice in `class_test.py`)
+- Created a `Player` class holding position, size, speed and color
+- Moved movement into `Player.update(dt)` and drawing into `Player.draw(screen)`
+- Kept normalized diagonal movement, delta time and screen clamping
+- Game behaves the same as Day 6, but the code is now organized around an object
+- Next: Day 8, `settings.py` and splitting the project into modules
