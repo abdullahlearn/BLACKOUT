@@ -17,16 +17,16 @@
 - Added a live FPS and frame counter to the title bar (f-string + set_caption).
 - Experiments: FPS 10 made the counter very slow; FPS 144 reached about (your number);
   clock.tick() with no cap jumped to about (your number) FPS;
-  removing event.get() made the window freeze and stop responding to X.
-- Learned: without a loop the program ends instantly and the window disappears;
-  without clock.tick() the game speed depends on the computer.
+  Removing event.get() made the window freeze and stop responding to X.
+- Learned: without a loop the program ends instantly, and the window disappears;
+  without clock.tick(), the game speed depends on the computer.
 
 ## Day 3: Fri 11 Dec 2026
 
 - Learned screen coordinates: (0, 0) is the top-left and y increases downward
 - Defined RGB colors as named variables ([list the ones you made])
 - Drew shapes with pygame.draw.rect, circle, and line
-- Noticed rect uses the top-left corner while circle uses the center
+- Noticed rect uses the top-left corner while circle uses the centre
 - Experimented with positions, sizes, and drawing order ([what you saw])
 - Created player_x, player_y, and player_size and drew the player square
 - Centered the square on screen ([your formula or result])
@@ -40,7 +40,7 @@
 - Added screen boundary clamping using `player_size`
 - Fixed `clock.tick(FPS)` and set FPS to 60
 - Learned indentation decides what sits inside the loop
-- Known issue: diagonal movement is faster, fix on Day 5 with `Vector2`
+- Known issue: diagonal movement is faster; fix on Day 5 with `Vector2`
 - - Next: Day 5 (Mon 14 Dec), vectors and delta time
 
 ## Day 5, Mon 14 Dec 2026
@@ -50,3 +50,14 @@
 - Found the cause of the diagonal bug: Vector2(1, 1) has length about 1.414, so diagonal moves are about 41% faster
 - Learned normalize() crashes on Vector2(0, 0), so only normalize when the length is above 0
 - Learned the idea of delta time (dt): speed in pixels per second instead of per frame
+
+## Day 6, Tue 15 Dec 2026
+
+- Normalised the direction vector so diagonal movement is no longer faster
+- Added delta time (`dt`), so speed is now in pixels per second
+- Switched the player position to a `Vector2`
+- Learned functions: parameters, return values and local scope
+- Tested scope in `functions_test.py`: rebinding a variable inside a function only changes a local copy, while changing `.x`/`.y` of a `Vector2` changes the real object
+- Split the game loop into `handle_events()`, `update(dt, player_pos)` and `draw(player_pos)`
+- `handle_events()` returns `True`/`False` to tell the loop whether to keep running
+- Game behaves the same as before the refactor
