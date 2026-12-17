@@ -68,4 +68,9 @@
 - Moved movement into `Player.update(dt)` and drawing into `Player.draw(screen)`
 - Kept normalized diagonal movement, delta time and screen clamping
 - Game behaves the same as Day 6, but the code is now organized around an object
-- Next: Day 8, `settings.py` and splitting the project into modules
+
+## Day 8 - Thu 17 Dec
+- Created settings.py and moved all constants into it
+- Moved Player class into player.py
+- main.py now imports from settings and player
+- Game behaves exactly as before
