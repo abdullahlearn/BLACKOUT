@@ -62,15 +62,24 @@
 - `handle_events()` returns `True`/`False` to tell the loop whether to keep running
 - Game behaves the same as before the refactor
 
-## Day 7 - Wed 16 Dec
+## Day 7, Wed 16 Dec
 - Learned classes, objects, `__init__`, `self`, attributes and methods (practice in `class_test.py`)
-- Created a `Player` class holding position, size, speed and color
+- Created a `Player` class holding position, size, speed and colour
 - Moved movement into `Player.update(dt)` and drawing into `Player.draw(screen)`
-- Kept normalized diagonal movement, delta time and screen clamping
-- Game behaves the same as Day 6, but the code is now organized around an object
+- Kept normalised diagonal movement, delta time and screen clamping
+- Game behaves the same as Day 6, but the code is now organised around an object
 
-## Day 8 - Thu 17 Dec
+## Day 8, Thu 17 Dec
 - Created settings.py and moved all constants into it
 - Moved Player class into player.py
 - main.py now imports from settings and player
 - Game behaves exactly as before
+
+## Day 9, Fri 18 Dec 2026
+- Added TILE_SIZE, FLOOR_COLOR and WALL_COLOR to settings.py
+- Changed window height to 520 so the map fits 13 rows of 40 px tiles
+- Created tilemap.py with LEVEL_1 as a list of strings ('#' wall, '.' floor)
+- Built TileMap class that converts the layout into floor and wall rectangles once
+- Used enumerate() in nested loops to turn grid positions into pixel positions
+- Drew floors and walls each frame, with the player drawn on top
+- Player still walks through walls; collision comes on Day 10
