@@ -2,6 +2,7 @@ import sys
 import pygame
 from settings import WIDTH, HEIGHT, FPS, TITLE, BACKGROUND_COLOR
 from player import Player
+from tilemap import TileMap, LEVEL_1
 
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -9,6 +10,7 @@ pygame.display.set_caption(TITLE)
 clock = pygame.time.Clock()
 
 player = Player(400, 300)
+tile_map = TileMap(LEVEL_1)
 
 
 def handle_events():
@@ -24,6 +26,7 @@ def update(dt):
 
 def draw():
     screen.fill(BACKGROUND_COLOR)
+    tile_map.draw(screen)
     player.draw(screen)
     pygame.display.flip()
 
