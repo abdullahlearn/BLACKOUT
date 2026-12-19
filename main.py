@@ -21,7 +21,7 @@ def handle_events():
 
 
 def update(dt):
-    player.update(dt)
+    player.update(dt, tile_map.wall_rects)
 
 
 def draw():
