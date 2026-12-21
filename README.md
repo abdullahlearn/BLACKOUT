@@ -6,16 +6,14 @@
 
 <div align="center">
 
-<img src="banner.svg" alt="BLACKOUT: animated stealth scene" width="100%">
-
 **A 2D top-down stealth infiltration game, built from scratch in Python and Pygame.**
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
 ![Pygame CE](https://img.shields.io/badge/Pygame--CE-game%20engine-2ea44f)
 ![Status](https://img.shields.io/badge/status-in%20development-orange)
-![Progress](https://img.shields.io/badge/progress-Day%2010%20of%2046-blue)
+![Progress](https://img.shields.io/badge/progress-Day%2011%20of%2046-blue)
 
-[The Mission](#the-mission) · [Features](#features) · [Play It](#play-it) · [Roadmap](#roadmap) · [Dev Log](DEVELOPMENT_LOG.md)
+[The Mission](#the-mission) · [Features](#features) · [Roadmap](#roadmap) · [Dev Log](DEVELOPMENT_LOG.md)
 
 </div>
 
