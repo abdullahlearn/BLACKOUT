@@ -4,18 +4,15 @@
 WIDTH = 960
 HEIGHT = 520
 FPS = 60
-TITLE = "BLACKOUT - DAY 10"
+MAX_DT = 0.05  # longest time step, so a freeze can't skip walls   <-- NEW
+TITLE = "BLACKOUT - DAY 11"
 # Colors
-BLACK = (0, 0, 0)
-WHITE = (255, 255, 255)
-GREEN = (0, 200, 0)
-RED = (200, 0, 0)
 BACKGROUND_COLOR = (20, 20, 30)
 
 # Player
 PLAYER_SIZE = 32
 PLAYER_SPEED = 250  # pixels per second
-PLAYER_COLOR = (0, 200, 120)
+PLAYER_COLOR = (100, 200, 100)
 
 # Tile map
 TILE_SIZE = 40

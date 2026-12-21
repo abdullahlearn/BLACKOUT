@@ -1,6 +1,6 @@
 import sys
 import pygame
-from settings import WIDTH, HEIGHT, FPS, TITLE, BACKGROUND_COLOR
+from settings import WIDTH, HEIGHT, FPS, TITLE, BACKGROUND_COLOR, MAX_DT
 from player import Player
 from tilemap import TileMap, LEVEL_1
 
@@ -15,7 +15,9 @@ tile_map = TileMap(LEVEL_1)
 
 def handle_events():
     for event in pygame.event.get():
-        if event.type == pygame.QUIT:
+       if event.type == pygame.QUIT:
+            return False
+       if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             return False
     return True
 
@@ -33,7 +35,7 @@ def draw():
 
 running = True
 while running:
-    dt = clock.tick(FPS) / 1000
+    dt = min(clock.tick(FPS) / 1000, MAX_DT)   # <-- CHANGED
     running = handle_events()
     update(dt)
     draw()
