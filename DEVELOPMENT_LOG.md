@@ -83,3 +83,20 @@
 - Used enumerate() in nested loops to turn grid positions into pixel positions
 - Drew floors and walls each frame, with the player drawn on top
 - Player still walks through walls; collision comes on Day 10
+
+## Day 10, Sat 19 Dec 2026
+
+- Added player-wall collision using pygame.Rect and colliderect()
+- Player now keeps both a float position (pos) and a rect for collision and drawing
+- Moved X and Y separately, fixing overlaps after each axis, which gives wall sliding
+- Collision fix: snap the rect edge to the wall edge based on movement direction
+- player.update() now takes the wall list: update(dt, walls)
+- Tested all walls from every side, diagonal sliding, and 2-tile gaps; all work
+- Screen-edge clamp kept as a safety net
+
+## Day 11, Mon 21 Dec 2026
+- Review day: first milestone
+- Fixed wall tunnelling by capping `dt` with `MAX_DT`
+- Restored ESC to quit, and checked that the X button still works
+- Removed unused colours and the day number from the window title
+- Saved requirements.txt as UTF-8
