@@ -15,7 +15,7 @@
 - Added a Clock capped at 60 FPS using clock.tick(FPS).
 - Window now closes cleanly with the X button and the ESC key.
 - Added a live FPS and frame counter to the title bar (f-string + set_caption).
-- Experiments: FPS 10 made the counter very slow; FPS 144 reached about (your number);
+- Experiments: FPS 10 made the counter very slow; FPS 144 reached about;
   clock.tick() with no cap jumped to about (your number) FPS;
   Removing event.get() made the window freeze and stop responding to X.
 - Learned: without a loop the program ends instantly, and the window disappears;
@@ -24,13 +24,13 @@
 ## Day 3: Fri 11 Dec 2026
 
 - Learned screen coordinates: (0, 0) is the top-left and y increases downward
-- Defined RGB colors as named variables ([list the ones you made])
+- Defined RGB colors as named variables 
 - Drew shapes with pygame.draw.rect, circle, and line
 - Noticed rect uses the top-left corner while circle uses the centre
-- Experimented with positions, sizes, and drawing order ([what you saw])
+- Experimented with positions, sizes, and drawing order 
 - Created player_x, player_y, and player_size and drew the player square
-- Centered the square on screen ([your formula or result])
-- Bug or confusion: [what it was and how you fixed it, or leave this line out]
+- Centered the square on screen 
+
 
 ## Day 4, Sat 12 Dec 2026
 
@@ -100,3 +100,11 @@
 - Restored ESC to quit, and checked that the X button still works
 - Removed unused colours and the day number from the window title
 - Saved requirements.txt as UTF-8
+
+## Day 12, Tue 22 Dec 2026
+
+- Expanded LEVEL_1 to a 40x26 tile facility
+- Added camera.py with a Camera class that follows the player
+- Camera stops at the map edges
+- Drawing now uses camera offset; collision still uses map positions
+- Player is now kept inside the map instead of the window
