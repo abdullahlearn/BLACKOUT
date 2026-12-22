@@ -1,6 +1,6 @@
 # player.py
 import pygame
-from settings import WIDTH, HEIGHT, PLAYER_SIZE, PLAYER_SPEED, PLAYER_COLOR
+from settings import PLAYER_SIZE, PLAYER_SPEED, PLAYER_COLOR
 
 
 class Player:
@@ -12,7 +12,7 @@ class Player:
         # the rect is what we use for collision and drawing
         self.rect = pygame.Rect(x, y, self.size, self.size)
 
-    def update(self, dt, walls):
+    def update(self, dt, walls, map_width, map_height):
         direction = pygame.Vector2(0, 0)
         keys = pygame.key.get_pressed()
         if keys[pygame.K_a] or keys[pygame.K_LEFT]:
@@ -51,10 +51,10 @@ class Player:
                     self.rect.top = wall.bottom
                 self.pos.y = self.rect.y
 
-        # safety net: keep the player inside the screen
-        self.pos.x = max(0, min(self.pos.x, WIDTH - self.size))
-        self.pos.y = max(0, min(self.pos.y, HEIGHT - self.size))
+        # safety net: keep the player inside the map
+        self.pos.x = max(0, min(self.pos.x, map_width - self.size))
+        self.pos.y = max(0, min(self.pos.y, map_height - self.size))
         self.rect.topleft = (round(self.pos.x), round(self.pos.y))
 
-    def draw(self, surface):
-        pygame.draw.rect(surface, self.color, self.rect)
+    def draw(self, surface, camera):
+        pygame.draw.rect(surface, self.color, camera.apply(self.rect))
