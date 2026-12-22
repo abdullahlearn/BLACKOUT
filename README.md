@@ -11,7 +11,7 @@
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
 ![Pygame CE](https://img.shields.io/badge/Pygame--CE-game%20engine-2ea44f)
 ![Status](https://img.shields.io/badge/status-in%20development-orange)
-![Progress](https://img.shields.io/badge/progress-Day%2011%20of%2046-blue)
+![Progress](https://img.shields.io/badge/progress-Day%2012%20of%2046-blue)
 
 [The Mission](#the-mission) · [Features](#features) · [Roadmap](#roadmap) · [Dev Log](DEVELOPMENT_LOG.md)
 
