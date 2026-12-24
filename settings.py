@@ -5,7 +5,7 @@ WIDTH = 960
 HEIGHT = 520
 FPS = 60
 MAX_DT = 0.05  # longest time step, so a freeze can't skip walls   <-- NEW
-TITLE = "BLACKOUT - DAY 12"
+TITLE = "BLACKOUT - DAY 13"
 # Colors
 BACKGROUND_COLOR = (20, 20, 30)
 
@@ -19,3 +19,7 @@ PLAYER_COLOR = (100, 200, 100)
 TILE_SIZE = 40
 FLOOR_COLOR = (40, 44, 52)
 WALL_COLOR = (90, 100, 115)
+# Data drive
+DRIVE_TILE = (35, 24)  # (column, row), bottom-right room
+DRIVE_SIZE = 16
+DRIVE_COLOR = (0, 220, 255)
