@@ -108,3 +108,14 @@
 - Camera stops at the map edges
 - Drawing now uses camera offset; collision still uses map positions
 - Player is now kept inside the map instead of the window
+
+## Day 13, Thu 24 Dec 2026
+- Added drive.py with a DataDrive class
+- Placed the data drive in the bottom-right room
+- Picking it up hides it and updates the window title
+
+## Day 14, Thu 24 Dec 2026
+- Added extraction.py with an ExtractionPoint class
+- Exit shows as a red outline until the drive is collected, then solid green
+- Mission completes only when the player reaches the exit with the drive
+- Game freezes on mission complete
