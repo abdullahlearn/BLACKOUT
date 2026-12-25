@@ -119,3 +119,11 @@
 - Exit shows as a red outline until the drive is collected, then solid green
 - Mission completes only when the player reaches the exit with the drive
 - Game freezes on mission complete
+
+## Day 15, Fri 25 Dec 2026
+- Added hud.py with a HUD class for on-screen text
+- Learned that font.render() makes an image and blit() draws it
+- HUD shows the current objective at the top
+- Added timed messages for the start, drive pickup and locked exit
+- Added a Mission Complete screen
+- Removed status text from the window title
