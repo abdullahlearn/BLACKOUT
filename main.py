@@ -6,6 +6,7 @@ from player import Player
 from tilemap import TileMap, LEVEL_1
 from camera import Camera
 from extraction import ExtractionPoint
+from hud import HUD
 
 pygame.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -18,6 +19,8 @@ camera = Camera(tile_map.width, tile_map.height)
 drive = DataDrive(*DRIVE_TILE)
 extraction = ExtractionPoint(*EXTRACTION_TILE)
 mission_complete = False
+hud = HUD()
+hud.show_message("Infiltrate the facility and find the data drive.")
 
 def handle_events():
     for event in pygame.event.get():
@@ -35,20 +38,16 @@ def update(dt):
 
     player.update(dt, tile_map.wall_rects, tile_map.width, tile_map.height)
     camera.follow(player.rect)
-    drive.try_pickup(player.rect)
+    hud.update(dt)
 
-    status = ""
-    if drive.collected:
-        status = " - DRIVE ACQUIRED"
+    if drive.try_pickup(player.rect):
+        hud.show_message("Data drive acquired! Get to extraction.")
 
     if extraction.is_reached(player.rect):
         if drive.collected:
             mission_complete = True
-            status = " - MISSION COMPLETE (press ESC)"
         else:
-            status = " - YOU NEED THE DRIVE"
-
-    pygame.display.set_caption(TITLE + status)
+            hud.show_message("You need the data drive first!", 1)
 
 
 def draw():
@@ -57,6 +56,7 @@ def draw():
     extraction.draw(screen, camera, drive.collected)  # before the player, so it's underneath
     drive.draw(screen, camera)
     player.draw(screen, camera)
+    hud.draw(screen, drive.collected, mission_complete) 
     pygame.display.flip()
 
 
